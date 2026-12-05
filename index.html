@@ -67,7 +67,7 @@
 
 <h2>Account (optional)</h2>
 <p>
-  An account is needed to subscribe to Pro and use cloud backup. Payment-app shortcuts work without sign-in. You can sign in with Google or
+  A Quodix account is needed for optional cloud backup and restore, not to buy or use Pro. Payment-app shortcuts also work without sign-in. You can sign in with Google or
   with an email address and password. Sign-in is handled by Google Firebase Authentication,
   which stores your email address, a user ID, and (for Google sign-in) your Google account's
   name and profile picture link. Passwords are stored by Firebase in hashed form; we cannot
@@ -81,7 +81,7 @@
 
 <h2>Cloud backup (Pro plan)</h2>
 <p>
-  On the Pro plan, Quodix backs up your business details, clients, and quotes and invoices
+  If you have Pro and set up cloud backup with a Quodix account, Quodix backs up your business details, clients, and quotes and invoices
   (including line items, totals and recorded payment status) to Google Cloud Firestore,
   in the United States. Photos, signature images and your logo are <strong>not</strong>
   included. The backup exists so you can restore your records onto a new phone.
@@ -112,11 +112,14 @@
 <p>When you choose to share a payment request or your customer scans its QR code, the selected provider handles the payment under its own terms and privacy policy. Quodix does not receive provider passwords, bank details or financial account permissions. It does not automatically read payment or refund status; the paid status and method are the records you enter yourself.</p>
 <h2>Subscriptions (Google Play)</h2>
 <p>
-  The Pro subscription is bought through Google Play Billing. Google processes the payment; we never see your
-  payment card. To confirm a Pro subscription, our server checks the purchase with Google and
-  stores the purchase token linked to your account, along with the subscription's status and
-  dates. The app links a purchase to your account with a one-way hash of your user ID, not your
-  email address.
+  The Pro subscription is bought and managed through Google Play Billing without requiring a
+  Quodix account. Google processes the payment; we never see your payment card. Buying Pro
+  alone does not create a Quodix account or set up backup. If you sign in to use optional
+  backup, our server checks your purchase with Google and records the purchase token,
+  subscription status and dates for the current backup account. New purchases are not
+  bound to a Quodix login or email address. One subscription enables one backup account at
+  a time. If you switch the backup account, new backups stop for the previous account;
+  its existing backup follows the retention periods above and local records are unaffected.
 </p>
 
 <h2>App integrity</h2>
@@ -152,7 +155,7 @@
 
 <h2>Deleting your data</h2>
 <ul>
-  <li><strong>Delete account</strong> (Account screen) deletes your sign-in, our account record
+  <li><strong>Delete account</strong> (Settings > Backup) deletes your sign-in, our account record
     and your cloud backup. It does not delete records on your phone, files in your Google Drive,
     or accounts and payment requests held by your payment providers.</li>
   <li>Uninstalling the app deletes everything stored on the phone. Export first if you want a
@@ -186,7 +189,7 @@
 <p>
   Questions about this policy or your data can be sent to
   <a href="mailto:ss.app.dev.studio@gmail.com">ss.app.dev.studio@gmail.com</a>. See also our
-  <a href="terms.html">Terms of Service</a>.
+  <a href="/terms">Terms of Service</a>.
 </p>
 </body>
 </html>
