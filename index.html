@@ -45,7 +45,7 @@
     your quotes, invoices, clients and business details is kept in our cloud database.</li>
   <li><strong>Photos and signature images never go to our servers.</strong> Pro can copy photos to
     <em>your own</em> Google Drive, which only you control.</li>
-  <li>Payment-app shortcuts use receiving links you supply. We do not connect to your financial account or receive card numbers.</li>
+  <li>Payment-app shortcuts use receiving links, QR codes or receiving details you supply. We do not connect to your financial account or receive card numbers.</li>
   <li>There is no advertising and no analytics or tracking SDK in the app. We do not sell or
     share your data for advertising.</li>
 </ul>
@@ -56,7 +56,7 @@
   business profile (name, address, phone, email, logo, colors and footer text), your clients
   (names, phone numbers, email and postal addresses, notes), quotes and invoices with their line
   items and totals, payment status, job photos, and signatures captured on the phone. You can
-  export all of it at any time from Account &rarr; Your data, with or without an account; the
+  export all of it at any time from Settings &rarr; Your data, with or without an account; the
   export is shared through Android's own share sheet, at your direction.
 </p>
 <p>
@@ -73,6 +73,7 @@
   name and profile picture link. Passwords are stored by Firebase in hashed form; we cannot
   read them.
 </p>
+<p>Firebase Authentication also processes IP addresses and device/user-agent information for security and abuse prevention. Google retains logged IP addresses for a few weeks. After account deletion is initiated, other Authentication data is removed from its live and backup systems within 180 days under Google's retention policy.</p>
 <p>
   Our account record holds your user ID, your
   plan status (for example, whether Pro is active and when it ends), and the ID of the phone
@@ -101,15 +102,16 @@
 <p>
   If you turn it on, Quodix copies your job photos and signatures into a "Quodix photos"
   folder in <strong>your own</strong> Google Drive. The app asks for Google's
-  <code>drive.file</code> permission, which only lets it see files it created itself; it
-  cannot see anything else in your Drive. The files go straight from your phone to Google
+  <code>drive.file</code> permission, which covers files the app creates and files you explicitly
+  open or share with the app. It does not grant access to your whole Drive. Quodix uses it for
+  its photo-backup folder. The files go straight from your phone to Google
   Drive and never pass through our servers. You can remove the app's access at any time from
   your Google account's third-party connections; files already in your Drive stay yours.
 </p>
 
 <h2>Payment-app shortcuts</h2>
-<p>You can save a Venmo, PayPal or Cash App receiving link, or import a QR image containing a supported link. The app reads the QR image on your phone and does not retain or upload the imported image. Saved receiving links stay in local preferences and may be included in Android device backup when enabled. They are not part of Quodix cloud backup; add them again after a cloud-only restore.</p>
-<p>When you choose to share a payment request or your customer scans its QR code, the selected provider handles the payment under its own terms and privacy policy. Quodix does not receive provider passwords, bank details or financial account permissions. It does not automatically read payment or refund status; the paid status and method are the records you enter yourself.</p>
+<p>You can save Venmo, PayPal and Cash App receiving links, or Zelle receiving details (an enrolled email address, U.S. mobile number or tag, and an optional display name). You can also import a QR code containing a supported link from an image or PDF. Quodix reads imports on your phone and does not retain or upload the imported file. Saved links, QR payloads and receiving details stay in local preferences and may be included in Android device backup when enabled. They are not part of Quodix cloud backup; add them again after a cloud-only restore.</p>
+<p>When you choose to share a payment request or your customer scans its QR code, the selected provider or bank handles the payment under its own terms and privacy policy. Quodix does not receive provider passwords, bank-account or card credentials, or financial account-management permissions. It does not automatically read payment or refund status; the paid status and method are the records you enter yourself.</p>
 <h2>Subscriptions (Google Play)</h2>
 <p>
   The Pro subscription is bought and managed through Google Play Billing without requiring a
@@ -118,7 +120,7 @@
   backup, our server checks your purchase with Google and records the purchase token,
   subscription status and dates for the current backup account. New purchases are not
   bound to a Quodix login or email address. One subscription enables one backup account at
-  a time. If you switch the backup account, new backups stop for the previous account;
+  a time. If you switch the backup account, new Quodix cloud backups stop for the previous account;
   its existing backup follows the retention periods above and local records are unaffected.
 </p>
 
@@ -126,7 +128,8 @@
 <p>
   Quodix uses Firebase App Check with Google Play Integrity to confirm that requests to our
   servers come from a genuine copy of the app. This sends device and app integrity signals to
-  Google; it does not identify you personally.
+  Google. App Check processes attestation material and tokens for security; Google's services
+  handle that information under their own privacy and retention policies.
 </p>
 
 <h2>Permissions and why they're needed</h2>
@@ -134,7 +137,7 @@
   <li><strong>Camera</strong> &mdash; to take job photos inside the app. Photos are saved in the
     app's private storage.</li>
   <li><strong>Notifications</strong> &mdash; to warn you about your plan, for example before a
-    cloud backup is deleted or when a payment needs attention.</li>
+    cloud backup is deleted or photo backup needs attention.</li>
 </ul>
 
 <h2>Your clients' information</h2>
@@ -167,6 +170,7 @@
   You can also ask us to delete your account or tell you what we hold about you at the address
   below.
 </p>
+<p>Account deletion removes your active Quodix account and backup records. Google's technical logs and backup systems follow their service-specific retention periods, including the Authentication period above. Files in your own Google Drive and Android device backups are managed separately through your Google account.</p>
 
 <h2>Security</h2>
 <p>
@@ -189,7 +193,7 @@
 <p>
   Questions about this policy or your data can be sent to
   <a href="mailto:ss.app.dev.studio@gmail.com">ss.app.dev.studio@gmail.com</a>. See also our
-  <a href="/terms">Terms of Service</a>.
+  <a href="terms.html">Terms of Service</a>.
 </p>
 </body>
 </html>
